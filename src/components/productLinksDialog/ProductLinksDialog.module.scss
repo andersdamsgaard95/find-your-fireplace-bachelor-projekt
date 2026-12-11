@@ -4,21 +4,16 @@
 .dialog {
     position: fixed;
     inset: 0;
-    z-index: 40;
+    z-index: 50;
     background: $scrim;
     display: flex;
     align-items: center; // centred, with the same gap above and below
     justify-content: center;
-    padding: calc(24px + env(safe-area-inset-top, 0px))
-        max(24px, env(safe-area-inset-right, 0px))
-        calc(24px + env(safe-area-inset-bottom, 0px))
-        max(24px, env(safe-area-inset-left, 0px));
+    padding: calc(24px + env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px));
 
-    // Phones: below the pinned "Find my fireplace" bar (56px), and below the reminder while it shows
+    // Phones: below the reminder while it shows
     @include phone {
-        padding: calc(
-                env(safe-area-inset-top, 0px) + 56px + 10px + var(--drop, 0px)
-            )
+        padding: calc(env(safe-area-inset-top, 0px) + 14px + var(--drop, 0px)) // var: ... + 56px + 10px + ...
             14px calc(14px + env(safe-area-inset-bottom, 0px));
         transition: padding 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
@@ -155,11 +150,9 @@
         right: 0;
         bottom: 0;
         height: 24px;
-        background: linear-gradient(
-            to bottom,
-            rgba(20, 20, 20, 0),
-            rgba(20, 20, 20, 0.5)
-        );
+        background: linear-gradient(to bottom,
+                rgba(20, 20, 20, 0),
+                rgba(20, 20, 20, 0.5));
         border-bottom: 1px solid rgba(20, 20, 20, 0.12);
         opacity: 0;
         transition: opacity 0.2s ease;
@@ -173,16 +166,12 @@
 
 // More below: the bottom of the list fades out too
 .fade {
-    -webkit-mask-image: linear-gradient(
-        to bottom,
-        #000 max(50%, calc(100% - 72px)),
-        transparent
-    );
-    mask-image: linear-gradient(
-        to bottom,
-        #000 max(50%, calc(100% - 72px)),
-        transparent
-    );
+    -webkit-mask-image: linear-gradient(to bottom,
+            #000 max(50%, calc(100% - 72px)),
+            transparent);
+    mask-image: linear-gradient(to bottom,
+            #000 max(50%, calc(100% - 72px)),
+            transparent);
 }
 
 .group {
@@ -203,7 +192,7 @@
         margin: 0;
     }
 
-    dl > div {
+    dl>div {
         display: flex;
         justify-content: space-between;
         gap: 12px;
