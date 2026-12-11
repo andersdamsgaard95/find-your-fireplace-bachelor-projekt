@@ -43,7 +43,7 @@
 
     button {
         @include option;
-        text-align: center;
+        text-align: left;
 
         @include desktop {
             min-height: 40px;
@@ -127,6 +127,7 @@
     from {
         opacity: 0;
     }
+
     to {
         opacity: 1;
     }
